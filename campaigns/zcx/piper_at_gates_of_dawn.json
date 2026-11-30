@@ -360,6 +360,30 @@
       "text": "Shuffle the remainder of the encounter cards to build the encounter deck."
     },
     {
+      "id": "check_any_resigned",
+      "type": "branch",
+      "hidden": true,
+      "condition": {
+        "type": "scenario_data",
+        "scenario_data": "investigator_status",
+        "investigator": "resigned",
+        "options": [
+          {
+            "boolCondition": true,
+            "steps": [
+              "resolution_3"
+            ]
+          },
+          {
+            "boolCondition": false,
+            "steps": [
+              "check_defeated_in_act"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "check_defeated_in_act",
       "type": "input",
       "text": "During which act were the investigators defeated?",
@@ -550,14 +574,14 @@
     {
       "id": "no_resolution",
       "title": "No resolution was reached",
-      "description": "Each investigator was defeated",
+      "description": "Each investigator was defeated or resigned",
       "investigator_status": [
-        "eliminated",
+        "resigned",
         "physical",
         "mental"
       ],
       "steps": [
-        "check_defeated_in_act"
+        "check_any_resigned"
       ]
     },
     {
