@@ -1,0 +1,649 @@
+{
+  "id": "where_there_is_smoke",
+  "scenario_name": "Where there’s smoke, there’s fire",
+  "full_name": "Where there’s smoke, there’s fire",
+  "header": "",
+  "chaos_bag_card": "12133",
+  "xp_cost": 2,
+  "side_scenario_type": "challenge",
+  "custom": {
+    "creator": "Axolotl",
+    "download_link": {
+      "en": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/10/WAH26-Cultist-Challenge-Scenario.pdf"
+    }
+  },
+  "standalone_setup": [
+    "preamble",
+    "choose_difficulty",
+    "intro",
+    "gather_encounter_sets",
+    "use_smoke_mirror",
+    "choose_location_variants",
+    "setup_locations",
+    "setup_university",
+    "setup_people",
+    "setup_elokoss",
+    "starting_location",
+    "setup_armitage",
+    "clues_or_doom",
+    "setup_gangsters",
+    "setup_smoke_mirrors",
+    "setup_queen_ash",
+    "encounter_deck",
+    "remove_others",
+    "$play_scenario"
+  ],
+  "setup": [
+    "preamble",
+    "xp_cost",
+    "intro",
+    "gather_encounter_sets",
+    "use_smoke_mirror",
+    "choose_location_variants",
+    "setup_locations",
+    "setup_university",
+    "setup_people",
+    "setup_elokoss",
+    "starting_location",
+    "setup_armitage",
+    "clues_or_doom",
+    "setup_gangsters",
+    "setup_smoke_mirrors",
+    "setup_queen_ash",
+    "encounter_deck",
+    "remove_others",
+    "$play_scenario"
+  ],
+  "steps": [
+    {
+      "id": "choose_difficulty",
+      "text": "Choose difficulty level:",
+      "type": "input",
+      "input": {
+        "type": "choose_one",
+        "default_choice": "standard",
+        "choices": [
+          {
+            "id": "standard",
+            "text": "Standard",
+            "tokens": [
+              "+1",
+              "0",
+              "-1",
+              "-1",
+              "-1",
+              "-2",
+              "-2",
+              "-3",
+              "-4",
+              "skull",
+              "skull",
+              "cultist",
+              "cultist",
+              "tablet",
+              "elder_thing",
+              "auto_fail",
+              "elder_sign"
+            ],
+            "effects": [
+              {
+                "type": "campaign_data",
+                "setting": "difficulty",
+                "value": "standard"
+              },
+              {
+                "type": "add_chaos_token",
+                "tokens": [
+                  "+1",
+                  "0",
+                  "-1",
+                  "-1",
+                  "-1",
+                  "-2",
+                  "-2",
+                  "-3",
+                  "-4",
+                  "skull",
+                  "skull",
+                  "cultist",
+                  "cultist",
+                  "tablet",
+                  "elder_thing",
+                  "auto_fail",
+                  "elder_sign"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "expert",
+            "text": "Expert",
+            "tokens": [
+              "0",
+              "-1",
+              "-1",
+              "-2",
+              "-2",
+              "-3",
+              "-3",
+              "-4",
+              "-4",
+              "-5",
+              "-6",
+              "-8",
+              "skull",
+              "skull",
+              "cultist",
+              "cultist",
+              "tablet",
+              "tablet",
+              "elder_thing",
+              "elder_thing",
+              "auto_fail",
+              "elder_sign"
+            ],
+            "effects": [
+              {
+                "type": "campaign_data",
+                "setting": "difficulty",
+                "value": "expert"
+              },
+              {
+                "type": "add_chaos_token",
+                "tokens": [
+                  "0",
+                  "-1",
+                  "-1",
+                  "-2",
+                  "-2",
+                  "-3",
+                  "-3",
+                  "-4",
+                  "-4",
+                  "-5",
+                  "-6",
+                  "-8",
+                  "skull",
+                  "skull",
+                  "cultist",
+                  "cultist",
+                  "tablet",
+                  "tablet",
+                  "elder_thing",
+                  "elder_thing",
+                  "auto_fail",
+                  "elder_sign"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nghtmare",
+            "text": "Nightmare",
+            "tokens": [
+              "-1",
+              "-2",
+              "-2",
+              "-3",
+              "-3",
+              "-4",
+              "-4",
+              "-5",
+              "-6",
+              "-7",
+              "-8",
+              "skull",
+              "skull",
+              "cultist",
+              "cultist",
+              "tablet",
+              "tablet",
+              "elder_thing",
+              "elder_thing",
+              "auto_fail",
+              "elder_sign"
+            ],
+            "effects": [
+              {
+                "type": "campaign_data",
+                "setting": "difficulty",
+                "value": "nightmare"
+              },
+              {
+                "type": "add_chaos_token",
+                "tokens": [
+                  "-1",
+                  "-2",
+                  "-2",
+                  "-3",
+                  "-3",
+                  "-4",
+                  "-4",
+                  "-5",
+                  "-6",
+                  "-7",
+                  "-8",
+                  "skull",
+                  "skull",
+                  "cultist",
+                  "cultist",
+                  "tablet",
+                  "tablet",
+                  "elder_thing",
+                  "elder_thing",
+                  "auto_fail",
+                  "elder_sign"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "xp_cost",
+      "hidden": true,
+      "effects": [
+        {
+          "type": "earn_xp",
+          "investigator": "all",
+          "bonus": -2,
+          "side_scenario_cost": true
+        },
+        {
+          "type": "earn_xp",
+          "investigator": "all",
+          "bonus": -2
+        }
+      ]
+    },
+    {
+      "id": "preamble",
+      "type": "story",
+      "text": "The following is a player submitted challenge that transforms an existing scenario from the <i>Arkham Horror: The Card Game</i> core set into a new selfcontained version. This challenge re-envisions <b>Scenario II: Smoke and Mirrors</b>, providing a completely new narrative and new objectives.\n\nWe’re happy to have worked alongside Axolotl to present this for the Week of Arkham Horror! As this was created by a fan, note we did not playtest nor provide significant edits to this challenge.\n\nTo play this Challenge Scenario, you will need one copy of <i>Arkham Horror: The Card Game</i> core set as well as one investigator deck per player.\n\n<b>Note:</b> This Challenge Scenario uses its own Setup, Codex, and Resolution. If any encounter card refers to the Codex or a Resolution, refer to this document instead of the core set campaign guide, Brethren of Ash."
+    },
+    {
+      "id": "intro",
+      "type": "story",
+      "text": "Arkham is burning. By the time you realized what the danger was, it was already too late.\n\nYou and your friend were investigating a conspiracy within Arkham involving “The Brethren of Ash” and their ritual to summon their ancient deity ‘Elokoss’ into the physical realm. A few hours ago, your friend told you that they hatched a plan to sever the connection between the goddess and our reality forever, and to meet them at Miskatonic University along with Dr. Henry Armitage.\n\nBut your friend never showed up to the meeting, and soon after, you saw smoke rising in the distance, illuminated by the eerie glow of a raging fire. It is too late. The Brethren have already completed the glorious rebirth for their ancient goddess ‘Elokoss.’ An unquenchable fire is spreading through all of Easttown, and will continue to spread until all of Arkham is destroyed.\n\nAnd yet, against all odds, you cannot lose hope. The plan to sever the connection could still work. Amidst the research left behind, you find a list of names you recognize from Arkham. They must be important to the plan. You must do what it takes to find your friend and save the city.\n\n<b>Hint:</b> To get the best resolution in this scenario, you’ll need to\nparley with the people of Arkham instead of defeating them.\nBeware of the fire!"
+    },
+    {
+      "id": "gather_encounter_sets",
+      "title": "Scenario Setup",
+      "type": "encounter_sets",
+      "encounter_sets": [
+        "smoke_and_mirrors",
+        "people_of_arkham",
+        "ashen_pilgrims",
+        "hallucinations",
+        "queen_of_ash",
+        "arkham",
+        "fire",
+        "reeking_decay",
+        "bad_weather",
+        "gangs_of_arkham"
+      ]
+    },
+
+
+    {
+      "id": "use_smoke_mirror",
+      "text": "Use the Act deck, Agenda deck, and Scenario Reference Card from the <b>Smoke and Mirrors</b> encounter set."
+    },
+    {
+      "id": "choose_location_variants",
+      "text": "Choose one of the two Downtown locations and one of the two Uptown locations at random and put them into play. Remove the other versions of Downtown and Uptown from the game."
+    },
+    {
+      "id": "setup_locations",
+      "text": "Put the Miskatonic University (Quiet Campus), Northside, Easttown, Merchant District, Waterfront District, Southside, and French Hill locations into play."
+    },
+    {
+      "id": "setup_university",
+      "text": "Set the Miskatonic University <i>(In Flames)</i> location card aside, out of play."
+    },
+    {
+      "id": "setup_people",
+      "text": "Gather each card in the <b>People of Arkham</b> encounter set. Shuffle Sgt. Earl Monroe, Abigail Foreman, and Cornelia Akely together. From those cards, take 2 of them at random and deal 1 card facedown\nbeneath Downtown, and 1 card facedown beneath Southside. Set the remaining card and the rest of the encounter set aside, out of play."
+    },
+    {
+      "id": "setup_elokoss",
+      "text": "Put the Elokoss enemy into play at Easttown, with Elokoss <i>(Mother of Flame)</i> side face-up."
+    },
+    {
+      "id": "starting_location",
+      "text": "Each investigator begins play at Miskatonic University."
+    },
+    {
+      "id": "setup_armitage",
+      "text": "Choose an investigator to begin with Dr. Henry Armitage in play under their control. He does not take up an ally slot for this scenario."
+    },
+    {
+      "id": "clues_or_doom",
+      "type": "branch",
+      "condition": {
+        "type": "scenario_data",
+        "scenario_data": "player_count",
+        "options": [
+          {
+            "numCondition": 1,
+            "steps": [
+              "3_clues"
+            ]
+          },
+          {
+            "numCondition": 2,
+            "steps": [
+              "2_clues"
+            ]
+          },
+          {
+            "numCondition": 3,
+            "steps": [
+              "do_nothing"
+            ]
+          },
+          {
+            "numCondition": 4,
+            "steps": [
+              "1_doom"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "3_clues",
+      "text": "The lead investigator gains 3 clues from the token bank."
+    },
+    {
+      "id": "2_clues",
+      "text": "The lead investigator gains 2 clues from the token bank."
+    },
+    {
+      "id": "do_nothing",
+      "text": "Do nothing."
+    },
+    {
+      "id": "1_doom",
+      "text": "Place 1 doom on the agenda."
+    },
+    {
+      "id": "setup_gangsters",
+      "text": "Set the 2 copies of Rogue Gangster aside, out of play."
+    },
+    {
+      "id": "setup_smoke_mirrors",
+      "text": "Set the following cards from the <b>Smoke and Mirrors</b> encounter set aside, out of play: Each copy of Mark of Elokoss, and Servant of the Flame <i>(On the Run)</i>."
+    },
+    {
+      "id": "setup_queen_ash",
+      "text": "Set following cards from the <b>Queen of Ash</b> encounter set aside, out of play: Servant of the Flame <i>(A Willing Sacrifice)</i>, Queen’s Knight, andHerald of Flame."
+    },
+    {
+      "id": "encounter_deck",
+      "text": "Shuffle the following cards together to create the encounter deck:",
+      "bullets": [
+        {
+          "text": "The <b>Fire!</b> encounter set."
+        },
+        {
+          "text": "The <b>Ashen Pilgrims</b> encounter set."
+        },
+        {
+          "text": "The <b>Reeking Decay</b> encounter set."
+        },
+        {
+          "text": "The <b>Hallucinations</b> encounter set."
+        },
+        {
+          "text": "The <b>Bad Weather</b> encounter set."
+        },
+        {
+          "text": "Each copy of the Ashen Rebirth treachery from the <b>Queen of Ash</b> encounter set."
+        }
+      ]
+    },
+    {
+      "id": "remove_others",
+      "text": "Remove all other cards from the game."
+    },
+    {
+      "id": "check_enemies",
+      "type": "input",
+      "text": "Check the number of enemies that are under the act when the scenario ended.",
+      "input": {
+        "type": "choose_one",
+        "choices": [
+          {
+            "id": "1_or_less",
+            "text": "If there are 1 or fewer <b><i>Elite</i></b> enemies, proceed to <b>Resolution 3</b>.",
+            "steps": ["resolution_3"]
+          },
+          {
+            "id": "2_or_3",
+            "text": "If there are 2 or 3 <b><i>Elite</i></b> enemies, proceed to <b>Resolution 4</b>.",
+            "steps": ["resolution_4"]
+          },
+          {
+            "id": "4_or_5",
+            "text": "If there are 4 or 5 <b><i>Elite</i></b> enemies, proceed to <b>Resolution 5</b>.",
+            "steps": ["resolution_5"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolution_3",
+      "type": "resolution",
+      "resolution": "R3"
+    },
+    {
+      "id": "resolution_4",
+      "type": "resolution",
+      "resolution": "R4"
+    },
+    {
+      "id": "resolution_5",
+      "type": "resolution",
+      "resolution": "R5"
+    },
+    {
+      "id": "earn_xp",
+      "text": "Each investigator earns experience equal to the combined <b>victory X</b> value of each card in the victory display, along with 1 bonus experience for each enemy beneath the act when the scenario ended.",
+      "type": "input",
+      "input": {
+        "type": "counter",
+        "text": "Victory display:",
+        "effects": [
+          {
+            "type": "earn_xp",
+            "investigator": "all"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record_severed_forever",
+      "text": "In your campaign log, record <i>the investigators severed Elokoss’ connection to our dimension forever</i>.",
+      "effects": [
+        {
+          "type": "campaign_log",
+          "section": "campaign_notes",
+          "id": "record_severed_forever",
+          "text": "The investigators severed Elokoss’ connection to our dimension forever."
+        }
+      ]
+    },
+    {
+      "id": "check_henry_armitage",
+      "text": "If the Dr. Henry Armitage story asset was under control of an investigator when the scenario ended, any investigator may add him to their deck for the remainder of their campaign. This asset does not count towards that investigator’s deck size."
+    },
+    {
+      "id": "remove_mark_elokoss",
+      "text": "Each investigator may remove the Mark of Elokoss weakness from their investigator’s deck.",
+      "type": "input",
+      "input": {
+        "type": "investigator_choice",
+        "source": "scenario",
+        "investigator": "all",
+        "choices": [
+          {
+            "id": "remove",
+            "text": "Remove Mark of Elokoss",
+            "condition": {
+              "type": "has_card",
+              "investigator": "each",
+              "card": "12137",
+              "options": [
+                {
+                  "boolCondition": true
+                }
+              ]
+            },
+            "effects": [
+              {
+                "type": "remove_card",
+                "investigator": "$input_value",
+                "card": "12137"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "record_arkham_burned",
+      "text": "In your campaign log, record <i>Arkham burned to ash</i>.",
+      "effects": [
+        {
+          "type": "campaign_log",
+          "section": "campaign_notes",
+          "id": "record_arkham_burned",
+          "text": "Arkham burned to ash."
+        }
+      ]
+    },
+    {
+      "id": "record_most_arkham_burned",
+      "text": "In your campaign log, record <i>most of Arkham burned</i>.",
+      "effects": [
+        {
+          "type": "campaign_log",
+          "section": "campaign_notes",
+          "id": "record_most_arkham_burned",
+          "text": "Most of Arkham burned."
+        }
+      ]
+    },
+    {
+      "id": "record_half_arkham_burned",
+      "text": "In your campaign log, record <i>half of Arkham burned</i>.",
+      "effects": [
+        {
+          "type": "campaign_log",
+          "section": "campaign_notes",
+          "id": "record_half_arkham_burned",
+          "text": "Half of Arkham burned."
+        }
+      ]
+    },
+    {
+      "id": "mental_trauma_and_physical_trauma",
+      "text": "Each investigator suffers 1 mental trauma and 1 physical trauma from their horrific experiences.",
+      "effects": [
+        {
+          "type": "trauma",
+          "investigator": "all",
+          "physical": 1,
+          "mental": 1
+        }
+      ]
+    },
+    {
+      "id": "physical_trauma",
+      "text": "Each undefeated investigator suffers 1 physical trauma from their horrific experiences.",
+      "effects": [
+        {
+          "type": "trauma",
+          "investigator": "not_defeated",
+          "physical": 1
+        }
+      ]
+    }
+  ],
+  "resolutions": [
+    {
+      "id": "no_resolution",
+      "title": "No resolution was reached",
+      "description": "Each investigator was defeated or resigned",
+      "investigator_status": [
+        "resigned",
+        "eliminated",
+        "physical",
+        "mental"
+      ],
+      "text": "The rest of the night is a blur. You awaken at the edge of town, on a bank of the riverside, with burns all over your body. Weak and mentally exhausted, you watch in despair nas Arkham continues to burn in an unstoppable inferno, growing into towering pillars of black smoke.",
+      "steps": [
+        "earn_xp",
+        "check_enemies",
+        "$upgrade_decks"
+      ]
+    },
+    {
+      "id": "R1",
+      "title": "Resolution 1",
+      "text": "With the physical vessel destroyed, there is no more connection to our dimension. The twister fades into the smokey skies, and the townsfolk rejoice as it begins to rain, dousing out the rest of the fires across town. After the dust has settled, you finally figure out the unfortunate fate of your friend - they were the unwilling sacrifice the Brethren have made to summon Elokoss in the first place. Despite the horrible revelation, your friend will be remembered as a hero who helped save Arkham.",
+      "steps": [
+        "record_severed_forever",
+        "earn_xp",
+        "check_henry_armitage",
+        "remove_mark_elokoss",
+        "$upgrade_decks"
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Resolution 2",
+      "text": "he new ritual was a success. By the time your vision has recovered, the twister is already fading into the smokey skies. The townsfolk rejoice as it begins to rain, dousing out the rest of the fires across town. After the dust has settled, you finally figure out the unfortunate fate of your friend - they were the unwilling sacrifice the Brethren have made to summon Elokoss in the first place. Despite the horrible revelation, your friend will be remembered as a hero who helped save Arkham.",
+      "steps": [
+        "record_severed_forever",
+        "earn_xp",
+        "check_henry_armitage",
+        "remove_mark_elokoss",
+        "$upgrade_decks"
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Resolution 3",
+      "text": "The flames will rage on for three more days, and those whole fled whisper of unspeakable visions – terrifying, ghoulish faces staring out of the flames – that still haunt them. Your home has been completely destroyed.",
+      "steps": [
+        "record_arkham_burned",
+        "mental_trauma_and_physical_trauma",
+        "$upgrade_decks"
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Resolution 4",
+      "text": "The flames will rage on for two more days, and those whole fled whisper of unspeakable visions - terrifying, ghoulish faces staring out of the flames - that still haunt them. And yet, with the effort you’ve made, the people that you’ve managed to help out have gained the hope necessary to power through and defeat the fires. It is only a matter of time until the followers of Elokoss rise again…",
+      "steps": [
+        "record_most_arkham_burned",
+        "physical_trauma",
+        "$upgrade_decks"
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "Resolution 5",
+      "text": "And yet, with the effort you’ve made, the people that you’ve managed to help out have gained the hope and strength necessary to defeat the fires without you. The flames rage on for only one more day before being extinguished. It is only a matter of time until the followers of Elokoss rise again…",
+      "steps": [
+        "record_half_arkham_burned",
+        "physical_trauma",
+        "remove_mark_elokoss",
+        "$upgrade_decks"
+      ]
+    }
+  ]
+}
